@@ -1,12 +1,16 @@
 import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const client = new Client({ name: 'calc-tools-e2e', version: '1.0.0' });
 const transport = new StdioClientTransport({
   command: 'node',
   args: ['src/index.js'],
-  cwd: new URL('..', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
+  cwd: ROOT
 });
 
 let pass = 0;
