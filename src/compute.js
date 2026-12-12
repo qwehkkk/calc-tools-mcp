@@ -5,12 +5,13 @@
  * ------------------------------------------------------------------ */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // 三个 UMD 引擎挂到 globalThis，这里直接 require 进来
-const require = (await import('node:module')).createRequire(import.meta.url);
+const require = createRequire(import.meta.url);
 require(path.join(__dirname, '..', 'engine', 'formula.js'));
 require(path.join(__dirname, '..', 'engine', 'nesting.js'));
 require(path.join(__dirname, '..', 'engine', 'engine.js'));

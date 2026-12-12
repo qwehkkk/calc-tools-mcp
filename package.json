@@ -17,7 +17,8 @@
   ],
   "scripts": {
     "start": "node src/index.js",
-    "test": "node tests/smoke.mjs"
+    "test": "node tests/smoke.mjs",
+    "test:e2e": "node tests/e2e.mjs"
   },
   "keywords": [
     "mcp",
