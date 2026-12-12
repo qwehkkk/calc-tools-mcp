@@ -1,0 +1,44 @@
+{
+  "name": "calc-tools-mcp",
+  "version": "0.1.0",
+  "description": "12 industry calculators (packaging, construction, logistics, electrical) as local MCP tools. Deterministic, offline, no API keys.",
+  "mcpName": "io.github.qwehkkk/calc-tools-mcp",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "calc-tools-mcp": "src/index.js"
+  },
+  "files": [
+    "src/",
+    "engine/",
+    "verticals/",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node tests/smoke.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "calculator",
+    "carton",
+    "concrete",
+    "packaging",
+    "nesting",
+    "quote"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qwehkkk/calc-tools-mcp.git"
+  },
+  "homepage": "https://calc.getoolkit.com",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

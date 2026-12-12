@@ -1,0 +1,428 @@
+{
+  "slug": "pallet-carton-fit",
+  "priority": 2,
+  "version": "0.1.0",
+  "category": {
+    "en": "Logistics",
+    "zh": "物流"
+  },
+  "navTag": {
+    "en": "Logistics",
+    "zh": "物流"
+  },
+  "accent": "#1f5fa8",
+  "currency": "CNY",
+  "unit": "mm",
+  "name": {
+    "en": "Pallet Carton Fit",
+    "zh": "托盘码垛计算"
+  },
+  "tagline": {
+    "en": "Cartons per layer, layers per pallet, landed cost per carton.",
+    "zh": "一层码几个、能码几层、单箱分摊多少。"
+  },
+  "headline": {
+    "en": "How many cartons fit on a pallet",
+    "zh": "一个托盘能码多少个箱子"
+  },
+  "sub": {
+    "en": "Pallet size in, carton footprint in. Get cartons per layer in both orientations, stackable layers under your height limit, and the pallet cost each carton has to absorb.",
+    "zh": "输入托盘尺寸和箱子底面，算出两种摆法各能码几个、限高内能叠几层，以及每箱要摊多少托盘与缠膜成本。"
+  },
+  "badges": [
+    {
+      "en": "Tries <b>both</b> orientations",
+      "zh": "自动比较<b>两种</b>摆法"
+    },
+    {
+      "en": "Height <b>limit</b> respected",
+      "zh": "遵守<b>限高</b>"
+    },
+    {
+      "en": "No signup",
+      "zh": "免注册"
+    }
+  ],
+  "seo": {
+    "title": "Pallet Loading Calculator — Cartons Per Pallet & Per Layer",
+    "desc": "Calculate how many cartons fit on a pallet: cartons per layer in both orientations, layers within your height limit, total cartons, cube utilization and pallet cost per carton.",
+    "keywords": [
+      "pallet calculator",
+      "how many cartons per pallet",
+      "cartons per layer calculator",
+      "pallet loading calculator",
+      "palletization calculator",
+      "eur pallet carton count",
+      "pallet cube utilization"
+    ]
+  },
+  "inputs": [
+    {
+      "id": "palletL",
+      "label": {
+        "en": "Pallet length",
+        "zh": "托盘长"
+      },
+      "unit": "mm",
+      "default": 1200,
+      "min": 400,
+      "max": 2400,
+      "step": 1,
+      "hint": {
+        "en": "EUR 1200×800 · EUR2 1200×1000 · US 1219×1016 · Asia 1100×1100",
+        "zh": "欧标 1200×800 · 欧标2 1200×1000 · 美标 1219×1016 · 亚洲 1100×1100"
+      }
+    },
+    {
+      "id": "palletW",
+      "label": {
+        "en": "Pallet width",
+        "zh": "托盘宽"
+      },
+      "unit": "mm",
+      "default": 1000,
+      "min": 400,
+      "max": 2400,
+      "step": 1
+    },
+    {
+      "id": "cartonL",
+      "label": {
+        "en": "Carton length",
+        "zh": "箱长"
+      },
+      "unit": "mm",
+      "default": 400,
+      "min": 20,
+      "max": 2000,
+      "step": 1
+    },
+    {
+      "id": "cartonW",
+      "label": {
+        "en": "Carton width",
+        "zh": "箱宽"
+      },
+      "unit": "mm",
+      "default": 300,
+      "min": 20,
+      "max": 2000,
+      "step": 1
+    },
+    {
+      "id": "cartonH",
+      "label": {
+        "en": "Carton height",
+        "zh": "箱高"
+      },
+      "unit": "mm",
+      "default": 250,
+      "min": 20,
+      "max": 2000,
+      "step": 1
+    },
+    {
+      "id": "maxStack",
+      "label": {
+        "en": "Max stack height",
+        "zh": "最大垛高"
+      },
+      "unit": "mm",
+      "default": 1600,
+      "min": 200,
+      "max": 3000,
+      "step": 10,
+      "hint": {
+        "en": "Include the pallet itself if your carrier measures the whole unit.",
+        "zh": "如果承运方量的是整垛，记得把托盘高度算进去。"
+      }
+    },
+    {
+      "id": "gap",
+      "label": {
+        "en": "Gap between cartons",
+        "zh": "箱间间隙"
+      },
+      "unit": "mm",
+      "default": 0,
+      "min": 0,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "id": "cartonWeight",
+      "label": {
+        "en": "Weight per carton",
+        "zh": "单箱重量"
+      },
+      "unit": "kg",
+      "default": 8,
+      "min": 0.1,
+      "max": 100,
+      "step": 0.1
+    },
+    {
+      "id": "palletCost",
+      "label": {
+        "en": "Pallet cost",
+        "zh": "托盘成本"
+      },
+      "unit": "¥",
+      "default": 65,
+      "min": 0,
+      "max": 2000,
+      "step": 1
+    },
+    {
+      "id": "wrapCost",
+      "label": {
+        "en": "Wrap + label",
+        "zh": "缠膜标签"
+      },
+      "unit": "¥/pallet",
+      "default": 12,
+      "min": 0,
+      "max": 500,
+      "step": 1
+    }
+  ],
+  "formulas": [
+    {
+      "id": "layers",
+      "label": {
+        "en": "Layers",
+        "zh": "层数"
+      },
+      "expr": "floor(maxStack / cartonH)",
+      "unit": "层",
+      "digits": 0
+    },
+    {
+      "id": "effHeight",
+      "label": {
+        "en": "Height actually used",
+        "zh": "实际用掉高度"
+      },
+      "expr": "floor(maxStack / cartonH) * cartonH",
+      "unit": "mm",
+      "digits": 0
+    }
+  ],
+  "sheets": [
+    {
+      "id": "s1",
+      "label": {
+        "en": "Pallet",
+        "zh": "托盘"
+      },
+      "w": "palletL",
+      "h": "palletW",
+      "price": "palletCost"
+    }
+  ],
+  "kerf": "gap",
+  "allowRotate": true,
+  "parts": [
+    {
+      "id": "carton",
+      "label": {
+        "en": "Carton footprint",
+        "zh": "箱子底面"
+      },
+      "w": "cartonL",
+      "h": "cartonW",
+      "qty": "9999",
+      "color": "#1f5fa8"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "perLayer",
+      "expr": "perSheet"
+    },
+    {
+      "id": "layers",
+      "expr": "floor(maxStack / cartonH)"
+    },
+    {
+      "id": "perPallet",
+      "expr": "perSheet * floor(maxStack / cartonH)"
+    },
+    {
+      "id": "util",
+      "expr": "efficiency * 100"
+    },
+    {
+      "id": "cubeUtil",
+      "expr": "perSheet * floor(maxStack / cartonH) * cartonL * cartonW * cartonH / (palletL * palletW * floor(maxStack / cartonH) * cartonH) * 100"
+    },
+    {
+      "id": "totalWeight",
+      "expr": "perSheet * floor(maxStack / cartonH) * cartonWeight"
+    },
+    {
+      "id": "bestLayer",
+      "expr": "perSheet"
+    }
+  ],
+  "kpis": [
+    {
+      "id": "perLayer",
+      "label": {
+        "en": "Per layer",
+        "zh": "单层箱数"
+      },
+      "digits": 0,
+      "hl": true
+    },
+    {
+      "id": "perPallet",
+      "label": {
+        "en": "Per pallet",
+        "zh": "单托箱数"
+      },
+      "digits": 0,
+      "hl": true
+    },
+    {
+      "id": "totalWeight",
+      "label": {
+        "en": "Pallet weight",
+        "zh": "整托重量"
+      },
+      "digits": 1,
+      "suffix": "kg"
+    },
+    {
+      "id": "cubeUtil",
+      "label": {
+        "en": "Cube used",
+        "zh": "体积利用"
+      },
+      "digits": 1,
+      "suffix": "%"
+    }
+  ],
+  "breakdown": [
+    {
+      "label": {
+        "en": "Pallet",
+        "zh": "托盘"
+      },
+      "expr": "palletCost / perSheet / floor(maxStack / cartonH)"
+    },
+    {
+      "label": {
+        "en": "Wrap & label",
+        "zh": "缠膜标签"
+      },
+      "expr": "wrapCost / perSheet / floor(maxStack / cartonH)"
+    }
+  ],
+  "showFormulas": [
+    {
+      "id": "layers",
+      "label": {
+        "en": "Layers that fit",
+        "zh": "能叠几层"
+      },
+      "expr": "floor(maxStack ÷ cartonH)",
+      "unit": "层",
+      "digits": 0
+    },
+    {
+      "id": "effHeight",
+      "label": {
+        "en": "Height actually used",
+        "zh": "实际用掉高度"
+      },
+      "expr": "layers × cartonH",
+      "unit": "mm",
+      "digits": 0
+    }
+  ],
+  "howTitle": {
+    "en": "Why the orientation matters more than the maths",
+    "zh": "为什么摆法比算法更重要"
+  },
+  "howP": {
+    "en": "A pallet layer is a 2D packing problem, and with only one carton size the answer is always a grid. The trap is that a 400×300 carton on a 1200×1000 pallet gives 3×3=9 one way and 4×2=8 the other — a single decision that costs you 11% of every shipment. This tool tries both and keeps the better one. It also reports the height you actually use, because 6 layers of 250 mm under a 1600 mm limit wastes 100 mm that nothing will ever recover.",
+    "zh": "托盘每层就是个二维排样问题，单一箱型必然是网格排法。真正的坑是：400×300 的箱子放 1200×1000 托盘，横着摆 3×3=9，竖着摆 4×2=8——一个动作差 11% 的运费。工具两种都算，取多的。同时会告诉你实际用掉多高，因为 250mm 的箱子在 1600mm 限高下只能码 6 层，剩下 100mm 谁也拿不回来。"
+  },
+  "faq": [
+    {
+      "q": {
+        "en": "Should I include the pallet height in the max stack height?",
+        "zh": "最大垛高要不要算上托盘本身？"
+      },
+      "a": {
+        "en": "Most carriers measure the whole handling unit including the pallet, so yes if you are checking against a 1.6 m or 1.8 m limit. If your internal limit is cartons-only, leave it out. The difference is usually 144 mm — enough to lose a whole layer.",
+        "zh": "多数承运方量的是整垛含托盘，所以对 1.6m/1.8m 限高时要算进去。如果你们内部只限箱体，就不算。差通常 144mm，正好够丢掉一整层。"
+      }
+    },
+    {
+      "q": {
+        "en": "Why does it not suggest an interlocked (brick) pattern?",
+        "zh": "为什么不给交错（砖砌）码法？"
+      },
+      "a": {
+        "en": "Because interlocking trades a couple of cartons per layer for stability. If your load is fragile or the pallet gets double-stacked, a pinwheel or brick pattern is worth the loss — take the per-layer number here and knock off one or two.",
+        "zh": "因为交错码是用每层少放一两个换稳定性。货脆或者要叠托时，风车码/砖砌值得那点损失——拿这里的单层数，减一到两个就是。"
+      }
+    },
+    {
+      "q": {
+        "en": "My cartons overhang the pallet slightly. Is that allowed?",
+        "zh": "箱子稍微超出托盘边缘可以吗？"
+      },
+      "a": {
+        "en": "Up to about 20 mm per side is common and often unavoidable, but it is where edge damage starts. This tool assumes zero overhang, so treat its number as the conservative one.",
+        "zh": "每边超出 20mm 以内很常见，也常常避免不了，但边角破损就是从这儿开始的。这里按零超出算，所以结果是偏保守的。"
+      }
+    }
+  ],
+  "pro": { "note": { "en": "Planned for Pro: mixed carton sizes, saved pallet presets and export.", "zh": "Pro 版计划加入：混合箱型、托盘预设和导出。" } },
+  "listing": {
+    "long": "Stop guessing how many cartons go on a pallet. Enter the pallet and carton footprint, and see both orientations side by side with the winner highlighted, layers within your height limit, total weight, and the pallet cost each carton carries.",
+    "bullets": [
+      "Cartons per layer, computed both ways — rotation included",
+      "Layers under your height limit, plus the height you actually waste",
+      "Cube utilization and total pallet weight",
+      "Pallet and wrap cost spread per carton",
+      "Offline, no account, no tracking"
+    ],
+    "perms": "None. Fully offline."
+  },
+  "related": [
+    "carton-blank-yield",
+    "container-load-fit",
+    "glass-sheet-yield"
+  ],
+  "extraTable": {
+    "title": {
+      "en": "Layer count by orientation",
+      "zh": "两种摆法对比"
+    },
+    "bestId": "bestLayer",
+    "rows": [
+      {
+        "label": {
+          "en": "Carton length along pallet length",
+          "zh": "箱长沿托盘长"
+        },
+        "expr": "floor(palletL / (cartonL + gap)) * floor(palletW / (cartonW + gap))",
+        "digits": 0,
+        "best": true
+      },
+      {
+        "label": {
+          "en": "Carton width along pallet length",
+          "zh": "箱宽沿托盘长（转90°）"
+        },
+        "expr": "floor(palletL / (cartonW + gap)) * floor(palletW / (cartonL + gap))",
+        "digits": 0,
+        "best": true
+      }
+    ]
+  }
+}

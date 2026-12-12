@@ -1,0 +1,104 @@
+{
+  "slug": "glass-sheet-yield",
+  "priority": 4,
+  "version": "0.1.0",
+  "category": { "en": "Fabrication", "zh": "玻璃加工" },
+  "navTag": { "en": "Fabrication", "zh": "玻璃加工" },
+  "accent": "#0d7a8c",
+  "currency": "CNY",
+  "unit": "mm",
+  "name": { "en": "Glass Sheet Yield", "zh": "玻璃原片出数" },
+  "tagline": { "en": "Cuts per jumbo sheet, utilization, glass cost per piece.", "zh": "一张原片切几块、利用率、单块玻璃成本。" },
+  "headline": {
+    "en": "How many glass cuts come off one jumbo sheet",
+    "zh": "一张原片能切几块玻璃"
+  },
+  "sub": {
+    "en": "Enter the cut size and the jumbo sheet. Get pieces per sheet, sheets to buy, real utilization, and the glass cost each piece carries — before edging and tempering.",
+    "zh": "输入裁片尺寸和原片规格，算出每张出几块、要买几张、真实利用率，以及每块摊到的玻璃成本（不含磨边和钢化）。"
+  },
+  "badges": [
+    { "en": "Jumbo <b>2440×3300</b> default", "zh": "默认 <b>2440×3300</b> 原片" },
+    { "en": "Cut gap <b>included</b>", "zh": "已计<b>切割缝</b>" },
+    { "en": "No signup", "zh": "免注册" }
+  ],
+  "seo": {
+    "title": "Glass Cutting Calculator — Cuts Per Sheet & Cost Per Piece",
+    "desc": "Calculate how many glass cuts fit on a jumbo sheet, real sheet utilization, sheets required, and the glass cost per piece before edging and tempering.",
+    "keywords": ["glass cutting calculator", "glass cutting optimization", "how many pieces per glass sheet", "glass yield calculator", "jumbo glass sheet cuts", "glass cost per square meter calculator"]
+  },
+  "inputs": [
+    { "id": "partL", "label": { "en": "Cut length", "zh": "裁片长" }, "unit": "mm", "default": 800, "min": 50, "max": 3300, "step": 1 },
+    { "id": "partW", "label": { "en": "Cut width", "zh": "裁片宽" }, "unit": "mm", "default": 500, "min": 50, "max": 2440, "step": 1 },
+    { "id": "qty", "label": { "en": "Quantity", "zh": "数量" }, "unit": "pcs", "default": 12, "min": 1, "max": 100000, "step": 1 },
+    { "id": "sheetW", "label": { "en": "Jumbo width", "zh": "原片宽" }, "unit": "mm", "default": 2440, "min": 300, "max": 4000, "step": 10,
+      "hint": { "en": "2440×3300 jumbo · 2134×3050 · 1650×2440 half jumbo", "zh": "2440×3300 大板 · 2134×3050 · 1650×2440 小板" } },
+    { "id": "sheetH", "label": { "en": "Jumbo length", "zh": "原片长" }, "unit": "mm", "default": 3300, "min": 300, "max": 6000, "step": 10 },
+    { "id": "sqmPrice", "label": { "en": "Glass price", "zh": "玻璃单价" }, "unit": "¥/m²", "default": 85, "min": 1, "max": 3000, "step": 1 },
+    { "id": "gap", "label": { "en": "Cut gap", "zh": "切割缝" }, "unit": "mm", "default": 4, "min": 0, "max": 20, "step": 1,
+      "hint": { "en": "Wheel score plus snap allowance. 3–5 mm on float glass.", "zh": "刀轮划痕加掰片余量，浮法玻璃一般 3–5mm。" } },
+    { "id": "edgeRate", "label": { "en": "Edging", "zh": "磨边" }, "unit": "¥/m", "default": 6, "min": 0, "max": 200, "step": 0.5 },
+    { "id": "lossRate", "label": { "en": "Breakage allowance", "zh": "破损率" }, "unit": "%", "default": 5, "min": 0, "max": 30, "step": 1 },
+    { "id": "margin", "label": { "en": "Margin", "zh": "利润率" }, "unit": "%", "default": 35, "min": 0, "max": 300, "step": 1 }
+  ],
+  "formulas": [
+    { "id": "sheetArea", "label": { "en": "Jumbo area", "zh": "原片面积" }, "expr": "sheetW * sheetH / 1000000", "unit": "m²", "digits": 3 },
+    { "id": "partArea", "label": { "en": "Cut area", "zh": "裁片面积" }, "expr": "partL * partW / 1000000", "unit": "m²", "digits": 3 },
+    { "id": "edgeLen", "label": { "en": "Edge length", "zh": "磨边长度" }, "expr": "2 * (partL + partW) / 1000", "unit": "m", "digits": 2 }
+  ],
+  "sheets": [{ "id": "s1", "label": { "en": "Jumbo sheet", "zh": "玻璃原片" }, "w": "sheetW", "h": "sheetH", "price": "sheetW * sheetH / 1000000 * sqmPrice" }],
+  "kerf": "gap",
+  "allowRotate": true,
+  "parts": [{ "id": "cut", "label": { "en": "Glass cut", "zh": "裁片" }, "w": "partL", "h": "partW", "qty": "9999", "color": "#0d7a8c" }],
+  "outputs": [
+    { "id": "perSheet", "expr": "perSheet" },
+    { "id": "sheetsNeeded", "expr": "ceil(qty / perSheet)" },
+    { "id": "util", "expr": "efficiency * 100" },
+    { "id": "sheetCost", "expr": "sheetW * sheetH / 1000000 * sqmPrice" },
+    { "id": "glassPer", "expr": "ceil(qty / perSheet) * sheetW * sheetH / 1000000 * sqmPrice / qty" },
+    { "id": "wastePer", "expr": "ceil(qty / perSheet) * sheetW * sheetH / 1000000 * sqmPrice / qty * lossRate / 100" },
+    { "id": "edgePer", "expr": "2 * (partL + partW) / 1000 * edgeRate" },
+    { "id": "quote", "expr": "(ceil(qty / perSheet) * sheetW * sheetH / 1000000 * sqmPrice / qty * (1 + lossRate / 100) + 2 * (partL + partW) / 1000 * edgeRate) * (1 + margin / 100)" }
+  ],
+  "kpis": [
+    { "id": "perSheet", "label": { "en": "Cuts per sheet", "zh": "每张出数" }, "digits": 0, "hl": true },
+    { "id": "util", "label": { "en": "Real utilization", "zh": "真实利用率" }, "digits": 1, "suffix": "%" },
+    { "id": "glassPer", "label": { "en": "Glass per piece", "zh": "单块玻璃成本" }, "money": true, "digits": 2 },
+    { "id": "quote", "label": { "en": "Price per piece", "zh": "单块报价" }, "money": true, "digits": 2, "hl": true }
+  ],
+  "breakdown": [
+    { "label": { "en": "Glass", "zh": "玻璃" }, "expr": "ceil(qty / perSheet) * sheetW * sheetH / 1000000 * sqmPrice / qty" },
+    { "label": { "en": "Breakage", "zh": "破损" }, "expr": "ceil(qty / perSheet) * sheetW * sheetH / 1000000 * sqmPrice / qty * lossRate / 100" },
+    { "label": { "en": "Edging", "zh": "磨边" }, "expr": "2 * (partL + partW) / 1000 * edgeRate" }
+  ],
+  "showFormulas": [
+    { "id": "sheetArea", "label": { "en": "Jumbo area", "zh": "原片面积" }, "expr": "sheetW × sheetH", "unit": "m²", "digits": 3 },
+    { "id": "partArea", "label": { "en": "Cut area", "zh": "裁片面积" }, "expr": "partL × partW", "unit": "m²", "digits": 3 },
+    { "id": "edgeLen", "label": { "en": "Edge length", "zh": "磨边长度" }, "expr": "2 × (长 + 宽)", "unit": "m", "digits": 2 }
+  ],
+  "howTitle": { "en": "Utilization is the number shops get wrong", "zh": "利用率是最容易自欺的那个数" },
+  "howP": {
+    "en": "Shops quote from m² and assume 90% utilization. It is usually 75–85%, because a 2440×3300 jumbo rarely divides evenly by the cut size and the strip left over is too narrow to sell. The gap between assumed and real utilization is where the margin quietly disappears — on a ¥85/m² glass it is roughly ¥8/m² of pure loss, times every sheet you ever cut.",
+    "zh": "报价习惯按平米算，默认利用率 90%。实际大多 75–85%，因为 2440×3300 的原片很少能被裁片整除，剩下那条边根本卖不掉。假设值和真实值之间那段，就是利润悄悄溜走的地方——85 元/㎡ 的玻璃，差不多每平米蒸发 8 块，张张都蒸发。"
+  },
+  "faq": [
+    { "q": { "en": "Why is my real utilization lower than the diagram suggests?", "zh": "为什么实际利用率比图上看着低？" },
+      "a": { "en": "Because the diagram shows the largest clean block. In production the sheet is cut in strips, and the last strip is usually unusable. This calculation already accounts for the cut gap but assumes you can use every leftover region — treat its utilization as an upper bound.", "zh": "因为图上画的是最大的一块整齐区域。实际生产是分条切的，最后一条往往用不上。这个计算已经扣了切割缝，但默认每块余料都能用——所以它的利用率是上限。" } },
+    { "q": { "en": "Does rotation always help?", "zh": "旋转一下一定会更好吗？" },
+      "a": { "en": "Not always, and sometimes it looks better but is worse on the floor because the grain direction matters. Float glass has no grain, so rotation is safe here — but if the customer specified orientation, lock it.", "zh": "不一定，有时候算出来更好，车间里反而更差，因为纹路方向有讲究。浮法玻璃没有纹路，转 90° 是安全的；但客户指定了方向就得锁死。" } },
+    { "q": { "en": "Where does tempering fit in?", "zh": "钢化费算在哪里？" },
+      "a": { "en": "Not here — tempering is charged per m² with a minimum charge per piece, and it has to happen after edging, so it belongs on the next line of your quote. Add it manually; this page stops at glass plus edging.", "zh": "这里不算——钢化按平米收且每块有最低收费，而且必须在磨边之后，属于报价单的下一行。自己加；本页算到玻璃加磨边为止。" } }
+  ],
+  "pro": { "note": { "en": "Planned for Pro: offcut re-use and multi-size cutting plans.", "zh": "Pro 版计划加入：余料复用和多尺寸切割方案。" } },
+  "listing": {
+    "long": "See how many cuts really come off a jumbo glass sheet, what the sheet actually costs per piece, and a sell price that survives breakage. Built for small glass shops that quote by the square metre and lose money on the edges.",
+    "bullets": [
+      "Cuts per jumbo sheet, both orientations",
+      "Real utilization, not the optimistic one",
+      "Glass + breakage + edging cost per piece",
+      "Offline, no account"
+    ],
+    "perms": "None. Fully offline."
+  },
+  "related": ["acrylic-panel-quote", "carton-blank-yield", "pallet-carton-fit"]
+}

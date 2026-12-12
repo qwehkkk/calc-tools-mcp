@@ -1,0 +1,123 @@
+{
+  "slug": "carton-blank-yield",
+  "priority": 1,
+  "version": "0.1.0",
+  "category": { "en": "Packaging", "zh": "包装" },
+  "navTag": { "en": "Packaging", "zh": "包装" },
+  "accent": "#b8531a",
+  "currency": "CNY",
+  "unit": "mm",
+  "name": { "en": "Carton Blank & Sheet Yield", "zh": "纸箱展开与拼版出数" },
+  "tagline": { "en": "RSC blank size, boxes per sheet, board cost per box.", "zh": "0201 箱展开尺寸、每张出数、单箱纸钱。" },
+  "headline": {
+    "en": "Carton blank size and how many fit on a sheet",
+    "zh": "纸箱展开多大，一张纸板能出几个"
+  },
+  "sub": {
+    "en": "Enter inner dimensions and flute. Get the flat blank, the sheet yield, and the board cost per box — the three numbers you need before you answer a price inquiry.",
+    "zh": "输入内尺寸和坑型，直接出展开刀模尺寸、一张纸板出几个、单箱纸钱。报价前必须知道的三个数。"
+  },
+  "badges": [
+    { "en": "<b>FEFCO 0201</b> RSC", "zh": "<b>FEFCO 0201</b> 标准箱" },
+    { "en": "Board <b>thickness</b> compensated", "zh": "已补偿<b>纸厚</b>" },
+    { "en": "No signup", "zh": "免注册" }
+  ],
+  "seo": {
+    "title": "Carton Blank Size Calculator — Boxes Per Sheet & Board Cost",
+    "desc": "Calculate RSC (FEFCO 0201) carton blank width and height from inner dimensions, then how many blanks fit on a corrugated sheet and the board cost per box.",
+    "keywords": ["carton blank size calculator", "box blank calculator", "how many boxes per sheet", "corrugated sheet yield", "rsc box dimensions", "fefco 0201 calculator", "carton board cost per box"]
+  },
+  "inputs": [
+    { "id": "L", "label": { "en": "Inner length", "zh": "内长" }, "unit": "mm", "default": 320, "min": 20, "max": 3000, "step": 1 },
+    { "id": "W", "label": { "en": "Inner width", "zh": "内宽" }, "unit": "mm", "default": 220, "min": 20, "max": 3000, "step": 1 },
+    { "id": "H", "label": { "en": "Inner height", "zh": "内高" }, "unit": "mm", "default": 180, "min": 20, "max": 3000, "step": 1 },
+    {
+      "id": "flute", "type": "select", "label": { "en": "Flute / board", "zh": "坑型 / 纸板" },
+      "default": 4,
+      "hint": { "en": "Thickness used to convert inner to manufacturing size.", "zh": "用于内尺寸→制造尺寸换算的纸板厚度。" },
+      "options": [
+        { "value": "1.5", "label": { "en": "E — 1.5 mm", "zh": "E 坑 — 1.5 mm" } },
+        { "value": "3", "label": { "en": "B — 3 mm", "zh": "B 坑 — 3 mm" } },
+        { "value": "4", "label": { "en": "C — 4 mm", "zh": "C 坑 — 4 mm" } },
+        { "value": "5", "label": { "en": "A — 5 mm", "zh": "A 坑 — 5 mm" } },
+        { "value": "7", "label": { "en": "BC — 7 mm", "zh": "BC 双坑 — 7 mm" } },
+        { "value": "8", "label": { "en": "AB — 8 mm", "zh": "AB 双坑 — 8 mm" } }
+      ]
+    },
+    { "id": "glueLap", "label": { "en": "Glue lap", "zh": "接舌" }, "unit": "mm", "default": 35, "min": 0, "max": 80, "step": 1 },
+    { "id": "trim", "label": { "en": "Trim per side", "zh": "单边修边" }, "unit": "mm", "default": 5, "min": 0, "max": 30, "step": 1,
+      "hint": { "en": "Added twice on each direction for die-cut grip and paper edges.", "zh": "每个方向加两次，用于模切叼口与毛边。" } },
+    { "id": "flapGap", "label": { "en": "Flap gap", "zh": "摇盖间隙" }, "unit": "mm", "default": 3, "min": 0, "max": 20, "step": 1 },
+    { "id": "sheetW", "label": { "en": "Board width", "zh": "纸板幅宽" }, "unit": "mm", "default": 1400, "min": 400, "max": 3000, "step": 10,
+      "hint": { "en": "Your corrugator's deckle width — the hard limit.", "zh": "瓦线幅宽，这是硬上限。" } },
+    { "id": "sheetH", "label": { "en": "Sheet cut length", "zh": "切纸长度" }, "unit": "mm", "default": 2200, "min": 400, "max": 4000, "step": 10 },
+    { "id": "boardPrice", "label": { "en": "Board price", "zh": "纸板单价" }, "unit": "¥/sheet", "default": 7.2, "min": 0, "max": 200, "step": 0.1 },
+    { "id": "printCost", "label": { "en": "Printing", "zh": "印刷费" }, "unit": "¥/sheet", "default": 1.4, "min": 0, "max": 100, "step": 0.1 },
+    { "id": "dieCost", "label": { "en": "Die cost", "zh": "刀模费" }, "unit": "¥", "default": 800, "min": 0, "max": 20000, "step": 10 },
+    { "id": "orderQty", "label": { "en": "Order quantity", "zh": "订单数量" }, "unit": "pcs", "default": 5000, "min": 1, "max": 1000000, "step": 100 }
+  ],
+  "formulas": [
+    { "id": "t", "label": { "en": "Board thickness", "zh": "纸板厚度" }, "expr": "flute", "unit": "mm", "digits": 1 },
+    { "id": "manuL", "label": { "en": "Manufacturing length", "zh": "制造长度" }, "expr": "L + 2 * t", "unit": "mm", "digits": 1 },
+    { "id": "manuW", "label": { "en": "Manufacturing width", "zh": "制造宽度" }, "expr": "W + 2 * t", "unit": "mm", "digits": 1 },
+    { "id": "manuH", "label": { "en": "Manufacturing height", "zh": "制造高度" }, "expr": "H + 2 * t", "unit": "mm", "digits": 1 },
+    { "id": "blankW", "label": { "en": "Blank width (running direction)", "zh": "展开长（走纸方向）" }, "expr": "2 * (manuL + manuW) + glueLap + 2 * trim", "unit": "mm", "digits": 1 },
+    { "id": "blankH", "label": { "en": "Blank height (across)", "zh": "展开宽（横向）" }, "expr": "manuH + manuW - flapGap + 2 * trim", "unit": "mm", "digits": 1 },
+    { "id": "blankArea", "label": { "en": "Blank area", "zh": "展开面积" }, "expr": "blankW * blankH / 1000000", "unit": "m²", "digits": 3 },
+    { "id": "boardArea", "label": { "en": "Sheet area", "zh": "纸板面积" }, "expr": "sheetW * sheetH / 1000000", "unit": "m²", "digits": 2 }
+  ],
+  "sheets": [{ "id": "s1", "label": { "en": "Corrugated sheet", "zh": "瓦楞纸板" }, "w": "sheetW", "h": "sheetH", "price": "boardPrice" }],
+  "kerf": 6,
+  "allowRotate": true,
+  "parts": [{ "id": "blank", "label": { "en": "Carton blank", "zh": "箱坯" }, "w": "blankW", "h": "blankH", "qty": "9999", "color": "#b8531a" }],
+  "outputs": [
+    { "id": "perSheet", "expr": "perSheet" },
+    { "id": "boardCost", "expr": "boardPrice / perSheet" },
+    { "id": "util", "expr": "efficiency * 100" },
+    { "id": "sheetsNeeded", "expr": "ceil(orderQty / perSheet)" },
+    { "id": "diePerBox", "expr": "dieCost / orderQty" }
+  ],
+  "kpis": [
+    { "id": "perSheet", "label": { "en": "Blanks per sheet", "zh": "每张出数" }, "digits": 0, "hl": true },
+    { "id": "boardCost", "label": { "en": "Board per box", "zh": "单箱纸钱" }, "money": true, "digits": 2 },
+    { "id": "util", "label": { "en": "Sheet utilization", "zh": "用纸率" }, "digits": 1, "suffix": "%" },
+    { "id": "sheetsNeeded", "label": { "en": "Sheets for the order", "zh": "整单用纸" }, "digits": 0 }
+  ],
+  "breakdown": [
+    { "label": { "en": "Board", "zh": "纸板" }, "expr": "boardPrice / perSheet" },
+    { "label": { "en": "Printing", "zh": "印刷" }, "expr": "printCost / perSheet" },
+    { "label": { "en": "Die amortization", "zh": "刀模摊销" }, "expr": "dieCost / orderQty" }
+  ],
+  "showFormulas": [
+    { "id": "blankW", "label": { "en": "Blank width", "zh": "展开长" }, "expr": "2 × (manuL + manuW) + glueLap + 2 × trim", "unit": "mm", "digits": 1 },
+    { "id": "blankH", "label": { "en": "Blank height", "zh": "展开宽" }, "expr": "manuH + manuW - flapGap + 2 × trim", "unit": "mm", "digits": 1 },
+    { "id": "blankArea", "label": { "en": "Blank area", "zh": "展开面积" }, "expr": "blankW × blankH", "unit": "m²", "digits": 3 }
+  ],
+  "howTitle": { "en": "Where each formula comes from", "zh": "每个公式的来历" },
+  "howP": {
+    "en": "FEFCO 0201 is the regular slotted container: one piece, four panels, two flaps each end. Its flat blank is 2×(length+width) plus the glue lap long, and height+width deep because the two flaps are each half the width. Converting inner to manufacturing size adds one board thickness per panel direction. Trim and flap gap are shop variables — set them to your die, not to mine.",
+    "zh": "FEFCO 0201 就是最常见的开槽箱：一张纸板、四块箱面、两端各两片摇盖。展开长 = 2×(长+宽) + 接舌，展开宽 = 高 + 宽（两片摇盖各占半个宽）。内尺寸转制造尺寸时每个方向加一个纸厚。修边和摇盖间隙是车间变量，请按你们自己的刀模改，别用我的默认值。"
+  },
+  "faq": [
+    { "q": { "en": "Why is the blank height height + width, not height + 2 widths?", "zh": "为什么展开宽是 高+宽，不是 高+2宽？" },
+      "a": { "en": "Because each end has two flaps and they meet in the middle. Top flap depth is width/2, bottom flap depth is width/2, so together they consume exactly one width of board. Subtract the flap gap to keep them from overlapping.", "zh": "因为两端各两片摇盖，在中线对接。上摇盖深度 = 宽/2，下摇盖深度 = 宽/2，两片合起来正好占一个宽度。减去摇盖间隙是为了不让它们顶在一起。" } },
+    { "q": { "en": "Does it handle double-wall board?", "zh": "双坑纸板也能算吗？" },
+      "a": { "en": "Yes — pick BC (7 mm) or AB (8 mm). The thickness only enters through the manufacturing-size conversion, so a wrong flute choice shifts every dimension by a millimetre or two.", "zh": "能，选 BC（7mm）或 AB（8mm）。纸厚只影响制造尺寸换算这一步，坑型选错会让每个尺寸差一两毫米。" } },
+    { "q": { "en": "Why does rotating the blank sometimes give one more per sheet?", "zh": "为什么横竖换一下，出数会多一个？" },
+      "a": { "en": "Because board width is the hard constraint. If your blank is 690 wide on a 1400 sheet, two across leaves 20 mm of waste; rotating may let three fit the other way. The tool tries both and keeps the better one.", "zh": "因为幅宽是硬约束。展开宽 690 放在 1400 幅宽上，两个并排剩 20mm 废料；转 90° 可能另一边能塞三个。工具两种都算，取多的那个。" } },
+    { "q": { "en": "Is the board cost accurate enough to quote from?", "zh": "这个纸钱能直接拿去报价吗？" },
+      "a": { "en": "It is the raw board cost per box before waste at the corrugator and before your converting loss. Most shops add 3–8% depending on run length. Use it as the floor, not the final number.", "zh": "这是单箱原纸成本，不含瓦线损耗和你的后道损耗。多数厂按批量加 3–8%。把它当成下限，不是最终报价。" } }
+  ],
+  "pro": { "note": { "en": "Planned for Pro: export, saved presets and bulk runs.", "zh": "Pro 版计划加入：导出、预设保存和批量计算。" } },
+  "listing": {
+    "long": "Answer a carton price inquiry without opening CAD. Type the inner dimensions, pick the flute, and see the flat blank size, how many blanks come off one sheet of board, and the board cost per box.",
+    "bullets": [
+      "RSC / FEFCO 0201 blank size from inner dimensions, with board thickness compensation",
+      "Boxes per sheet respecting your corrugator's deckle width and cut length",
+      "Board, printing and die cost per box — the floor price for a quote",
+      "Works offline, nothing leaves your browser"
+    ],
+    "perms": "None. The extension runs entirely offline and requests no host permissions."
+  },
+  "related": ["pallet-carton-fit", "acrylic-panel-quote", "glass-sheet-yield"]
+}

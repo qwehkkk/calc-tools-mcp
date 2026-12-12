@@ -1,0 +1,108 @@
+{
+  "slug": "tile-quantity-calc",
+  "priority": 6,
+  "version": "0.1.0",
+  "category": { "en": "Construction", "zh": "装修" },
+  "navTag": { "en": "Construction", "zh": "装修" },
+  "accent": "#8a6d1f",
+  "currency": "CNY",
+  "unit": "mm",
+  "noDiagram": true,
+  "name": { "en": "Tile Quantity Calculator", "zh": "瓷砖用量计算" },
+  "tagline": { "en": "Whole tiles, boxes to order, total cost with adhesive.", "zh": "整砖片数、要买几箱、含辅料的总价。" },
+  "headline": {
+    "en": "How many tiles and boxes you actually need",
+    "zh": "到底要买多少片砖、多少箱"
+  },
+  "sub": {
+    "en": "Room size in, tile size in. Get the whole-tile count with edge cuts, the boxes to order, and what the floor really costs once adhesive and grout are included.",
+    "zh": "输入房间和砖规格，算出含边角切割的整砖片数、要买几箱，以及把瓷砖胶和美缝算进去之后的真实花费。"
+  },
+  "badges": [
+    { "en": "Edge cuts <b>counted</b>", "zh": "已计<b>边角切割</b>" },
+    { "en": "Adhesive + <b>grout</b>", "zh": "含<b>瓷砖胶美缝</b>" },
+    { "en": "No signup", "zh": "免注册" }
+  ],
+  "seo": {
+    "title": "Tile Calculator — How Many Tiles and Boxes Do I Need?",
+    "desc": "Calculate tiles needed for a room including edge cuts, boxes to order with a waste allowance, and total cost including adhesive and grout.",
+    "keywords": ["tile calculator", "how many tiles do i need", "tile quantity calculator", "how many boxes of tiles", "floor tile calculator", "tile waste percentage", "瓷砖用量计算"]
+  },
+  "inputs": [
+    { "id": "roomL", "label": { "en": "Room length", "zh": "房间长" }, "unit": "m", "default": 4.2, "min": 0.3, "max": 100, "step": 0.01 },
+    { "id": "roomW", "label": { "en": "Room width", "zh": "房间宽" }, "unit": "m", "default": 3.6, "min": 0.3, "max": 100, "step": 0.01 },
+    { "id": "tileL", "label": { "en": "Tile length", "zh": "砖长" }, "unit": "mm", "default": 600, "min": 10, "max": 2000, "step": 1 },
+    { "id": "tileW", "label": { "en": "Tile width", "zh": "砖宽" }, "unit": "mm", "default": 600, "min": 10, "max": 2000, "step": 1 },
+    { "id": "joint", "label": { "en": "Grout joint", "zh": "留缝" }, "unit": "mm", "default": 2, "min": 0, "max": 20, "step": 0.5,
+      "hint": { "en": "2 mm for rectified porcelain, 3–5 mm for ceramic.", "zh": "瓷质通体砖 2mm，普通釉面砖 3–5mm。" } },
+    { "id": "lossRate", "label": { "en": "Waste allowance", "zh": "损耗率" }, "unit": "%", "default": 8, "min": 0, "max": 40, "step": 1,
+      "hint": { "en": "Straight lay 5–8%, diagonal or herringbone 10–15%.", "zh": "正铺 5–8%，斜铺或人字拼 10–15%。" } },
+    { "id": "perBox", "label": { "en": "Tiles per box", "zh": "每箱片数" }, "unit": "pcs", "default": 4, "min": 1, "max": 100, "step": 1 },
+    { "id": "pricePerBox", "label": { "en": "Price per box", "zh": "每箱价格" }, "unit": "¥", "default": 68, "min": 0, "max": 10000, "step": 1 },
+    { "id": "glueRate", "label": { "en": "Adhesive", "zh": "瓷砖胶" }, "unit": "¥/m²", "default": 18, "min": 0, "max": 500, "step": 1 },
+    { "id": "groutRate", "label": { "en": "Grout", "zh": "美缝" }, "unit": "¥/m²", "default": 12, "min": 0, "max": 500, "step": 1 }
+  ],
+  "formulas": [
+    { "id": "cols", "label": { "en": "Tiles across", "zh": "横向片数" }, "expr": "ceil(roomL * 1000 / (tileL + joint))", "unit": "片", "digits": 0 },
+    { "id": "rows", "label": { "en": "Tiles down", "zh": "纵向片数" }, "expr": "ceil(roomW * 1000 / (tileW + joint))", "unit": "片", "digits": 0 },
+    { "id": "tiles", "label": { "en": "Whole tiles", "zh": "整砖片数" }, "expr": "ceil(roomL * 1000 / (tileL + joint)) * ceil(roomW * 1000 / (tileW + joint))", "unit": "片", "digits": 0 },
+    { "id": "roomArea", "label": { "en": "Floor area", "zh": "地面面积" }, "expr": "roomL * roomW", "unit": "m²", "digits": 2 },
+    { "id": "tileArea", "label": { "en": "Tile area laid", "zh": "铺贴砖面积" }, "expr": "ceil(roomL * 1000 / (tileL + joint)) * ceil(roomW * 1000 / (tileW + joint)) * tileL * tileW / 1000000", "unit": "m²", "digits": 2 }
+  ],
+  "sheets": [{ "id": "s1", "label": { "en": "Floor", "zh": "地面" }, "w": "4200", "h": "3600", "price": "0" }],
+  "parts": [],
+  "outputs": [
+    { "id": "tiles", "expr": "ceil(roomL * 1000 / (tileL + joint)) * ceil(roomW * 1000 / (tileW + joint))" },
+    { "id": "tilesWaste", "expr": "ceil(ceil(roomL * 1000 / (tileL + joint)) * ceil(roomW * 1000 / (tileW + joint)) * (1 + lossRate / 100))" },
+    { "id": "boxes", "expr": "ceil(ceil(ceil(roomL * 1000 / (tileL + joint)) * ceil(roomW * 1000 / (tileW + joint)) * (1 + lossRate / 100)) / perBox)" },
+    { "id": "tileCost", "expr": "ceil(ceil(ceil(roomL * 1000 / (tileL + joint)) * ceil(roomW * 1000 / (tileW + joint)) * (1 + lossRate / 100)) / perBox) * pricePerBox" },
+    { "id": "glueCost", "expr": "roomL * roomW * glueRate" },
+    { "id": "groutCost", "expr": "roomL * roomW * groutRate" },
+    { "id": "totalCost", "expr": "ceil(ceil(ceil(roomL * 1000 / (tileL + joint)) * ceil(roomW * 1000 / (tileW + joint)) * (1 + lossRate / 100)) / perBox) * pricePerBox + roomL * roomW * (glueRate + groutRate)" },
+    { "id": "costPerSqm", "expr": "(ceil(ceil(ceil(roomL * 1000 / (tileL + joint)) * ceil(roomW * 1000 / (tileW + joint)) * (1 + lossRate / 100)) / perBox) * pricePerBox + roomL * roomW * (glueRate + groutRate)) / (roomL * roomW)" },
+    { "id": "cutWaste", "expr": "(ceil(roomL * 1000 / (tileL + joint)) * ceil(roomW * 1000 / (tileW + joint)) * tileL * tileW / 1000000 - roomL * roomW) / (roomL * roomW) * 100" }
+  ],
+  "kpis": [
+    { "id": "tiles", "label": { "en": "Whole tiles", "zh": "整砖片数" }, "digits": 0, "hl": true },
+    { "id": "boxes", "label": { "en": "Boxes to order", "zh": "要买箱数" }, "digits": 0, "hl": true },
+    { "id": "totalCost", "label": { "en": "Total cost", "zh": "总花费" }, "money": true, "digits": 0 },
+    { "id": "costPerSqm", "label": { "en": "Per m²", "zh": "每平米" }, "money": true, "digits": 1 }
+  ],
+  "breakdown": [
+    { "label": { "en": "Tiles", "zh": "瓷砖" }, "note": { "en": "boxes × price", "zh": "箱数 × 单价" }, "expr": "ceil(ceil(ceil(roomL * 1000 / (tileL + joint)) * ceil(roomW * 1000 / (tileW + joint)) * (1 + lossRate / 100)) / perBox) * pricePerBox" },
+    { "label": { "en": "Adhesive", "zh": "瓷砖胶" }, "expr": "roomL * roomW * glueRate" },
+    { "label": { "en": "Grout", "zh": "美缝" }, "expr": "roomL * roomW * groutRate" }
+  ],
+  "totalLabel": { "en": "Materials total", "zh": "材料合计" },
+  "showFormulas": [
+    { "id": "cols", "label": { "en": "Tiles across", "zh": "横向片数" }, "expr": "ceil(长 ÷ (砖长 + 缝))", "unit": "片", "digits": 0 },
+    { "id": "rows", "label": { "en": "Tiles down", "zh": "纵向片数" }, "expr": "ceil(宽 ÷ (砖宽 + 缝))", "unit": "片", "digits": 0 },
+    { "id": "roomArea", "label": { "en": "Floor area", "zh": "地面面积" }, "expr": "roomL × roomW", "unit": "m²", "digits": 2 },
+    { "id": "cutWaste", "label": { "en": "Cut waste", "zh": "切割浪费" }, "expr": "整砖面积 ÷ 地面面积 − 1", "unit": "%", "digits": 1 }
+  ],
+  "howTitle": { "en": "Why area ÷ tile area is wrong", "zh": "为什么面积除以砖面积是错的" },
+  "howP": {
+    "en": "Dividing floor area by tile area gives you a fraction, and tiles come in whole pieces. A 4.2×3.6 m floor with 600 mm tiles needs 8 columns and 7 rows — 56 tiles — because the last column is a 200 mm sliver that still consumes a full tile. That rounding is usually 3–6% on its own, on top of the breakage allowance you add separately.",
+    "zh": "用面积除以砖面积会得到一个小数，但砖只能整片买。4.2×3.6 的房间铺 600 的砖，需要 8 列 7 行共 56 片，因为最后一列只有 200mm 宽，却同样吃掉一整片。这个进位本身通常就占 3–6%，再叠加你另外算的损耗率。"
+  },
+  "faq": [
+    { "q": { "en": "How much waste should I allow?", "zh": "损耗率该留多少？" },
+      "a": { "en": "5–8% for a straight lay in a simple rectangular room. 10–15% for diagonal or herringbone, and more if the room has many corners, a diagonal wall or you are continuing through doorways. Always buy from one batch — a second order can be a different dye lot.", "zh": "简单矩形房间正铺留 5–8%。斜铺、人字拼留 10–15%，阴阳角多、有斜墙、要过门洞连铺的再多留。务必一次买够同一批次——补货很容易是另一个色号。" } },
+    { "q": { "en": "Do I need to add the grout joint to the tile size?", "zh": "要不要把缝加到砖尺寸里？" },
+      "a": { "en": "Yes, every tile occupies its size plus one joint. Ignoring a 2 mm joint across 7 tiles is 14 mm — often exactly the amount that turns a 199 mm cut into a 185 mm one, and you would not notice until the last row.", "zh": "要，每片砖实际占的是砖宽加一条缝。7 片累计忽略 2mm 缝就是 14mm，往往正好把 199mm 的收边变成 185mm，而你要铺到最后一行才发现。" } },
+    { "q": { "en": "Is the adhesive quantity realistic?", "zh": "瓷砖胶的量靠谱吗？" },
+      "a": { "en": "The default ¥18/m² is a material cost for a 3–5 mm notched trowel bed, which suits most porcelain up to 600×600. Large-format tiles need a thicker bed and back-buttering — expect 1.5–2× that.", "zh": "默认 18 元/㎡ 对应 3–5mm 齿形刮板，适合 600×600 以内的瓷质砖。大板要更厚的胶层还要背涂，按 1.5–2 倍算。" } }
+  ],
+  "pro": { "note": { "en": "Planned for Pro: multi-room summaries and a job-wide shopping list.", "zh": "Pro 版计划加入：多房间汇总和整单采购清单。" } },
+  "listing": {
+    "long": "Work out how many tiles and boxes a room actually needs, including the edge cuts that area maths hides. Add adhesive and grout to see the real cost per square metre before you go to the store.",
+    "bullets": [
+      "Whole-tile count with edge cuts, not a fractional area",
+      "Boxes to order with a waste allowance you control",
+      "Adhesive and grout included in the total",
+      "Offline, no account"
+    ],
+    "perms": "None. Fully offline."
+  },
+  "related": ["glass-sheet-yield", "acrylic-panel-quote", "pallet-carton-fit"]
+}

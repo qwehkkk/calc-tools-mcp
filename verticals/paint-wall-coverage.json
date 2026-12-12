@@ -1,0 +1,407 @@
+{
+  "slug": "paint-wall-coverage",
+  "priority": 8,
+  "version": "0.1.0",
+  "category": {
+    "en": "Renovation",
+    "zh": "装修"
+  },
+  "navTag": {
+    "en": "Renovation",
+    "zh": "装修"
+  },
+  "accent": "#2f6f4f",
+  "currency": "CNY",
+  "unit": "m",
+  "name": {
+    "en": "Paint Coverage & Cost",
+    "zh": "涂料用量与费用"
+  },
+  "tagline": {
+    "en": "Wall area, litres of paint, buckets to buy, cost per m².",
+    "zh": "墙面面积、要用几升漆、买几桶、每平米多少钱。"
+  },
+  "headline": {
+    "en": "How many litres of paint the room actually takes",
+    "zh": "这个房间到底要几升漆"
+  },
+  "sub": {
+    "en": "Enter room size, coats and the coverage on the bucket. Get wall area minus openings, litres needed with waste, buckets to buy, and what each square metre of wall costs you.",
+    "zh": "输入房间尺寸、遍数和桶标涂布率，出扣除门窗后的墙面面积、含损耗的用漆量、要买的桶数，以及每平米墙面的漆钱。"
+  },
+  "badges": [
+    {
+      "en": "Openings <b>deducted</b>",
+      "zh": "门窗洞口<b>已扣除</b>"
+    },
+    {
+      "en": "Waste <b>included</b>",
+      "zh": "已计<b>损耗</b>"
+    },
+    {
+      "en": "No signup",
+      "zh": "免注册"
+    }
+  ],
+  "seo": {
+    "title": "Paint Calculator — Litres, Buckets & Cost per m²",
+    "desc": "Calculate wall area minus doors and windows, litres of paint for any number of coats, buckets to buy and the paint cost per square metre. Works for emulsion and latex paint.",
+    "keywords": [
+      "paint calculator",
+      "how much paint per square meter",
+      "wall paint coverage calculator",
+      "how many litres of paint per room",
+      "emulsion paint coverage per litre",
+      "paint cost calculator"
+    ]
+  },
+  "inputs": [
+    {
+      "id": "roomL",
+      "label": {
+        "en": "Room length",
+        "zh": "房间长"
+      },
+      "unit": "m",
+      "default": 6,
+      "min": 1,
+      "max": 50,
+      "step": 0.1
+    },
+    {
+      "id": "roomW",
+      "label": {
+        "en": "Room width",
+        "zh": "房间宽"
+      },
+      "unit": "m",
+      "default": 4,
+      "min": 1,
+      "max": 50,
+      "step": 0.1
+    },
+    {
+      "id": "wallH",
+      "label": {
+        "en": "Wall height",
+        "zh": "墙高"
+      },
+      "unit": "m",
+      "default": 2.8,
+      "min": 0.5,
+      "max": 12,
+      "step": 0.1,
+      "hint": {
+        "en": "Floor to ceiling; add 0.1 for skirting loss",
+        "zh": "地面到顶；踢脚线损耗另加 0.1"
+      }
+    },
+    {
+      "id": "openings",
+      "label": {
+        "en": "Doors + windows",
+        "zh": "门窗洞口面积"
+      },
+      "unit": "m²",
+      "default": 5,
+      "min": 0,
+      "max": 60,
+      "step": 0.5,
+      "hint": {
+        "en": "Door ≈ 2×0.9 m², window ≈ 1.5×1.5 m²",
+        "zh": "门约 1.8㎡，窗约 2.2㎡，按实际加"
+      }
+    },
+    {
+      "id": "coats",
+      "label": {
+        "en": "Coats",
+        "zh": "遍数"
+      },
+      "unit": "遍",
+      "default": 2,
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "hint": {
+        "en": "Primer 1 + topcoat 2 = enter 2 here and add primer separately",
+        "zh": "一底两面：这里填面漆 2 遍，底漆单算"
+      }
+    },
+    {
+      "id": "coverage",
+      "label": {
+        "en": "Coverage",
+        "zh": "涂布率"
+      },
+      "unit": "m²/L",
+      "default": 12,
+      "min": 4,
+      "max": 25,
+      "step": 0.5,
+      "hint": {
+        "en": "Printed on the bucket; smooth plaster 12–14, rough 8–10",
+        "zh": "桶身有标；腻子打磨光滑 12–14，粗糙面 8–10"
+      }
+    },
+    {
+      "id": "bucketL",
+      "label": {
+        "en": "Bucket size",
+        "zh": "桶容量"
+      },
+      "unit": "L",
+      "default": 18,
+      "min": 1,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "id": "bucketPrice",
+      "label": {
+        "en": "Bucket price",
+        "zh": "桶单价"
+      },
+      "unit": "¥",
+      "default": 298,
+      "min": 20,
+      "max": 5000,
+      "step": 2
+    },
+    {
+      "id": "lossRate",
+      "label": {
+        "en": "Waste",
+        "zh": "损耗率"
+      },
+      "unit": "%",
+      "default": 10,
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "hint": {
+        "en": "Tray residue, roller skin, touch-ups. 5–15%.",
+        "zh": "托盘残留、辊筒吃漆、后期修补，5–15%。"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "id": "wallArea",
+      "label": {
+        "en": "Paintable area",
+        "zh": "可涂面积"
+      },
+      "expr": "2 * (roomL + roomW) * wallH - openings",
+      "unit": "m²",
+      "digits": 1
+    },
+    {
+      "id": "coatsArea",
+      "label": {
+        "en": "Total coat area",
+        "zh": "总涂布面积"
+      },
+      "expr": "(2 * (roomL + roomW) * wallH - openings) * coats",
+      "unit": "m²",
+      "digits": 1
+    },
+    {
+      "id": "netL",
+      "label": {
+        "en": "Paint needed",
+        "zh": "理论用漆"
+      },
+      "expr": "(2 * (roomL + roomW) * wallH - openings) * coats / coverage",
+      "unit": "L",
+      "digits": 2
+    }
+  ],
+  "outputs": [
+    {
+      "id": "area",
+      "expr": "wallArea"
+    },
+    {
+      "id": "paintL",
+      "expr": "(2 * (roomL + roomW) * wallH - openings) * coats / coverage * (1 + lossRate / 100)"
+    },
+    {
+      "id": "buckets",
+      "expr": "ceil((2 * (roomL + roomW) * wallH - openings) * coats / coverage * (1 + lossRate / 100) / bucketL)"
+    },
+    {
+      "id": "cost",
+      "expr": "ceil((2 * (roomL + roomW) * wallH - openings) * coats / coverage * (1 + lossRate / 100) / bucketL) * bucketPrice"
+    },
+    {
+      "id": "perSqm",
+      "expr": "ceil((2 * (roomL + roomW) * wallH - openings) * coats / coverage * (1 + lossRate / 100) / bucketL) * bucketPrice / wallArea"
+    },
+    {
+      "id": "leftover",
+      "expr": "ceil((2 * (roomL + roomW) * wallH - openings) * coats / coverage * (1 + lossRate / 100) / bucketL) * bucketL - (2 * (roomL + roomW) * wallH - openings) * coats / coverage * (1 + lossRate / 100)"
+    }
+  ],
+  "kpis": [
+    {
+      "id": "area",
+      "label": {
+        "en": "Wall area",
+        "zh": "墙面面积"
+      },
+      "digits": 1,
+      "suffix": " m²"
+    },
+    {
+      "id": "paintL",
+      "label": {
+        "en": "Paint needed",
+        "zh": "用漆量"
+      },
+      "digits": 1,
+      "suffix": " L",
+      "hl": true
+    },
+    {
+      "id": "buckets",
+      "label": {
+        "en": "Buckets to buy",
+        "zh": "要买桶数"
+      },
+      "digits": 0,
+      "hl": true
+    },
+    {
+      "id": "cost",
+      "label": {
+        "en": "Paint total",
+        "zh": "油漆总价"
+      },
+      "money": true,
+      "digits": 0
+    }
+  ],
+  "breakdown": [
+    {
+      "label": {
+        "en": "Net paint",
+        "zh": "理论用漆"
+      },
+      "expr": "(2 * (roomL + roomW) * wallH - openings) * coats / coverage"
+    },
+    {
+      "label": {
+        "en": "Waste",
+        "zh": "损耗"
+      },
+      "expr": "(2 * (roomL + roomW) * wallH - openings) * coats / coverage * lossRate / 100"
+    },
+    {
+      "label": {
+        "en": "Leftover in buckets",
+        "zh": "整桶剩漆"
+      },
+      "expr": "ceil((2 * (roomL + roomW) * wallH - openings) * coats / coverage * (1 + lossRate / 100) / bucketL) * bucketL - (2 * (roomL + roomW) * wallH - openings) * coats / coverage * (1 + lossRate / 100)"
+    }
+  ],
+  "showFormulas": [
+    {
+      "id": "wallArea",
+      "label": {
+        "en": "Wall area",
+        "zh": "墙面面积"
+      },
+      "expr": "(长 + 宽) × 2 × 高 − 洞口",
+      "unit": "m²",
+      "digits": 1
+    },
+    {
+      "id": "netL",
+      "label": {
+        "en": "Paint needed",
+        "zh": "理论用漆"
+      },
+      "expr": "面积 × 遍数 ÷ 涂布率",
+      "unit": "L",
+      "digits": 2
+    },
+    {
+      "id": "perSqm",
+      "label": {
+        "en": "Cost per m²",
+        "zh": "每平米漆钱"
+      },
+      "expr": "桶数 × 桶价 ÷ 面积",
+      "unit": "¥",
+      "digits": 2
+    }
+  ],
+  "howTitle": {
+    "en": "You buy buckets, not litres",
+    "zh": "漆是按桶买的，不是按升"
+  },
+  "howP": {
+    "en": "The bucket says 12–14 m²/L per coat, and every quote in the trade assumes exactly that. Reality is rougher: thinned first coats sink into bare plaster, roller texture eats coverage, and corners painted by brush burn through faster. That is what the 10% waste covers. The other number people get wrong is bucket count — an 18 L bucket that covers 90% of the room still costs a whole bucket, which is why the leftover line matters when comparing quotes.",
+    "zh": "桶身上写着每升涂 12–14 平米一遍，报价单全都按这个算。实际更糙：第一遍兑水后腻子基底直接吃漆，辊筒纹理吃涂布率，阴阳角用刷子走的地方掉得更快——这就是 10% 损耗的去向。另一个容易算错的数是桶数：18L 的大桶哪怕只用了 90% 也得买一整桶，所以对比报价时，「剩漆」那一行最见真章。"
+  },
+  "faq": [
+    {
+      "q": {
+        "en": "Primer and topcoat have different coverage. How do I handle that?",
+        "zh": "底漆和面漆涂布率不一样，怎么算？"
+      },
+      "a": {
+        "en": "Run this page twice: once for the topcoat (coats = 2), once for the primer (coats = 1, use the primer's coverage figure, usually 10–12 m²/L). Primer is cheaper per litre, so don't let a quote lump them into one bucket price.",
+        "zh": "这页跑两遍：面漆一遍（遍数填 2），底漆一遍（遍数填 1、涂布率按底漆标的 10–12）。底漆每升便宜得多，报价单把两者混成一桶价的都是糊弄。"
+      }
+    },
+    {
+      "q": {
+        "en": "Should I round up to the next bucket?",
+        "zh": "差一点也要多买一整桶吗？"
+      },
+      "a": {
+        "en": "Yes — paint is sold in sealed buckets, and a half-bucket shortfall cannot be bought. Keep the sealed one: unopened buckets usually return, opened ones are your future touch-up colour batch. Never tint-match touch-up paint from a different batch.",
+        "zh": "要——漆按密封桶卖，差半升也得买一整桶。多出来的那桶别拆封：没开封的一般能退，开了封的就是你将来补漆的同批次色浆，补漆千万别用别的批次调色。"
+      }
+    },
+    {
+      "q": {
+        "en": "Why is my wall area different from the floor area times 3?",
+        "zh": "为什么墙面面积不等于地面面积 × 3？"
+      },
+      "a": {
+        "en": "The ×3 rule of thumb assumes 2.6–2.8 m ceilings and ignores openings. It is fine for a budget in your head, but at ¥8–15/m² of paint, a 10% error on a 200 m² villa is a bucket and a half. Measure once.",
+        "zh": "「地面积 ×3」是按 2.6–2.8 米层高、不算洞口的口算，预算够用。但漆每平米 8–15 元，200 平的大平层差 10% 就差出一桶半漆，值得拿卷尺量一次。"
+      }
+    },
+    {
+      "q": {
+        "en": "Does colour depth change how much I need?",
+        "zh": "深色漆要多刷吗？"
+      },
+      "a": {
+        "en": "Yes. Deep reds, blues and blacks are tinted on a transparent base and rarely cover in two coats — plan three, or use the matching grey primer the brand sells for that colour. The calculator stays the same; just set coats = 3.",
+        "zh": "是。大红、深蓝、黑色用的是透明基料调色，两遍基本盖不住——按三遍算，或者用品牌配套的灰色底漆。计算器不用改，遍数填 3 就行。"
+      }
+    }
+  ],
+  "pro": { "note": { "en": "Planned for Pro: ceilings, multi-room totals and primer plans.", "zh": "Pro 版计划加入：天花、多房间汇总和底漆方案。" } },
+  "listing": {
+    "long": "Know the litres, the buckets and the money before the painter quotes you. Built for renovators comparing quotes that all assume perfect coverage and never mention leftover paint.",
+    "bullets": [
+      "Wall area with doors and windows deducted",
+      "Litres for any number of coats, waste included",
+      "Buckets to buy and the leftover you're paying for",
+      "Offline, no account"
+    ],
+    "perms": "None. Fully offline."
+  },
+  "related": [
+    "concrete-slab-mix",
+    "tile-quantity-calc",
+    "glass-sheet-yield"
+  ],
+  "noDiagram": true
+}

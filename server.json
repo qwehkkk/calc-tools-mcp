@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.qwehkkk/calc-tools-mcp",
+  "description": "12 industry calculators as deterministic local MCP tools: carton blank yield, concrete mix, glass/panel cutting, pallet fit, chargeable weight, asphalt tonnage, cable voltage drop and more.",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registry_type": "npm",
+      "registry_base_url": "https://registry.npmjs.org",
+      "identifier": "calc-tools-mcp",
+      "version": "0.1.0"
+    }
+  ]
+}

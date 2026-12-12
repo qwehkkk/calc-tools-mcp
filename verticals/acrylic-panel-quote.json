@@ -1,0 +1,102 @@
+{
+  "slug": "acrylic-panel-quote",
+  "priority": 3,
+  "version": "0.1.0",
+  "category": { "en": "Fabrication", "zh": "广告制作" },
+  "navTag": { "en": "Fabrication", "zh": "广告制作" },
+  "accent": "#7b3fa0",
+  "currency": "CNY",
+  "unit": "mm",
+  "name": { "en": "Acrylic Panel Quote", "zh": "亚克力排版报价" },
+  "tagline": { "en": "Pieces per sheet, material and cut cost, ready-to-send price.", "zh": "一张出几个、材料与切割成本、可直接发的报价。" },
+  "headline": {
+    "en": "Acrylic sheet yield and a price you can send",
+    "zh": "亚克力一张出几个，报价直接出来"
+  },
+  "sub": {
+    "en": "Enter the finished size, the quantity and your board price. Get pieces per sheet, sheets to buy, material and cutting cost per piece, and a sell price at your margin.",
+    "zh": "输入成品尺寸、数量和板材单价，算出每张出几个、要买几张、单件材料与切割成本，按你的利润率给出报价。"
+  },
+  "badges": [
+    { "en": "Kerf <b>aware</b>", "zh": "已计<b>刀缝</b>" },
+    { "en": "Loss rate <b>included</b>", "zh": "含<b>损耗率</b>" },
+    { "en": "No signup", "zh": "免注册" }
+  ],
+  "seo": {
+    "title": "Acrylic Cutting Calculator — Pieces Per Sheet & Price Quote",
+    "desc": "Work out how many acrylic pieces fit on a 1220×2440 sheet, the sheets you need to buy, material and laser cutting cost per piece, and a sell price at your margin.",
+    "keywords": ["acrylic sheet calculator", "acrylic cutting calculator", "how many pieces per sheet acrylic", "acrylic price calculator", "plexiglass cutting calculator", "acrylic laser cutting cost"]
+  },
+  "inputs": [
+    { "id": "partL", "label": { "en": "Piece length", "zh": "成品长" }, "unit": "mm", "default": 600, "min": 10, "max": 2440, "step": 1 },
+    { "id": "partW", "label": { "en": "Piece width", "zh": "成品宽" }, "unit": "mm", "default": 400, "min": 10, "max": 1220, "step": 1 },
+    { "id": "qty", "label": { "en": "Quantity", "zh": "数量" }, "unit": "pcs", "default": 20, "min": 1, "max": 100000, "step": 1 },
+    { "id": "sheetW", "label": { "en": "Sheet width", "zh": "板材宽" }, "unit": "mm", "default": 1220, "min": 100, "max": 3000, "step": 10 },
+    { "id": "sheetH", "label": { "en": "Sheet length", "zh": "板材长" }, "unit": "mm", "default": 2440, "min": 100, "max": 4000, "step": 10,
+      "hint": { "en": "1220×2440 is the standard cast sheet; 2050×3050 also common.", "zh": "1220×2440 是标准浇铸板；2050×3050 也常见。" } },
+    { "id": "sheetPrice", "label": { "en": "Sheet price", "zh": "板材单价" }, "unit": "¥/sheet", "default": 168, "min": 1, "max": 5000, "step": 1 },
+    { "id": "kerf", "label": { "en": "Kerf / gap", "zh": "刀缝" }, "unit": "mm", "default": 5, "min": 0, "max": 30, "step": 0.5,
+      "hint": { "en": "Laser kerf plus breathing room. 4–6 mm is typical.", "zh": "激光缝加安全间距，一般 4–6mm。" } },
+    { "id": "cutRate", "label": { "en": "Cutting rate", "zh": "切割单价" }, "unit": "¥/m", "default": 8, "min": 0, "max": 200, "step": 0.5 },
+    { "id": "lossRate", "label": { "en": "Loss allowance", "zh": "损耗率" }, "unit": "%", "default": 8, "min": 0, "max": 50, "step": 1 },
+    { "id": "margin", "label": { "en": "Margin", "zh": "利润率" }, "unit": "%", "default": 40, "min": 0, "max": 300, "step": 1 }
+  ],
+  "formulas": [
+    { "id": "sheetsNeeded", "label": { "en": "Sheets to buy", "zh": "需购板材" }, "expr": "ceil(qty / 1)", "unit": "张", "digits": 0 },
+    { "id": "cutLen", "label": { "en": "Cut length per piece", "zh": "单件切割长度" }, "expr": "2 * (partL + partW) / 1000", "unit": "m", "digits": 2 },
+    { "id": "sheetArea", "label": { "en": "Sheet area", "zh": "单张面积" }, "expr": "sheetW * sheetH / 1000000", "unit": "m²", "digits": 3 }
+  ],
+  "sheets": [{ "id": "s1", "label": { "en": "Acrylic sheet", "zh": "亚克力板" }, "w": "sheetW", "h": "sheetH", "price": "sheetPrice" }],
+  "kerf": "kerf",
+  "allowRotate": true,
+  "parts": [{ "id": "piece", "label": { "en": "Finished piece", "zh": "成品件" }, "w": "partL", "h": "partW", "qty": "9999", "color": "#7b3fa0" }],
+  "outputs": [
+    { "id": "perSheet", "expr": "perSheet" },
+    { "id": "sheetsNeeded", "expr": "ceil(qty / perSheet)" },
+    { "id": "util", "expr": "efficiency * 100" },
+    { "id": "matPer", "expr": "ceil(qty / perSheet) * sheetPrice / qty" },
+    { "id": "cutPer", "expr": "2 * (partL + partW) / 1000 * cutRate" },
+    { "id": "costPer", "expr": "(ceil(qty / perSheet) * sheetPrice / qty + 2 * (partL + partW) / 1000 * cutRate) * (1 + lossRate / 100)" },
+    { "id": "quote", "expr": "(ceil(qty / perSheet) * sheetPrice / qty + 2 * (partL + partW) / 1000 * cutRate) * (1 + lossRate / 100) * (1 + margin / 100)" }
+  ],
+  "kpis": [
+    { "id": "perSheet", "label": { "en": "Pieces per sheet", "zh": "每张出数" }, "digits": 0, "hl": true },
+    { "id": "sheetsNeeded", "label": { "en": "Sheets to buy", "zh": "需购板材" }, "digits": 0 },
+    { "id": "costPer", "label": { "en": "Cost per piece", "zh": "单件成本" }, "money": true, "digits": 2 },
+    { "id": "quote", "label": { "en": "Price per piece", "zh": "单件报价" }, "money": true, "digits": 2, "hl": true }
+  ],
+  "breakdown": [
+    { "label": { "en": "Material", "zh": "材料" }, "expr": "ceil(qty / perSheet) * sheetPrice / qty" },
+    { "label": { "en": "Cutting", "zh": "切割" }, "expr": "2 * (partL + partW) / 1000 * cutRate" },
+    { "label": { "en": "Loss allowance", "zh": "损耗" }, "expr": "(ceil(qty / perSheet) * sheetPrice / qty + 2 * (partL + partW) / 1000 * cutRate) * lossRate / 100" }
+  ],
+  "showFormulas": [
+    { "id": "cutLen", "label": { "en": "Cut length per piece", "zh": "单件切割长度" }, "expr": "2 × (长 + 宽)", "unit": "m", "digits": 2 },
+    { "id": "sheetArea", "label": { "en": "Sheet area", "zh": "单张面积" }, "expr": "sheetW × sheetH", "unit": "m²", "digits": 3 }
+  ],
+  "howTitle": { "en": "What the price actually contains", "zh": "这个报价里到底装了什么" },
+  "howP": {
+    "en": "Three things, and shops routinely forget the third: the board you had to buy (whole sheets, not the area you used), the cut path length (perimeter, charged by the metre), and the offcut you cannot resell. Cutting is charged on perimeter because that is what the laser actually travels — a 600×400 piece is 2 m of cut, not 0.24 m² of anything.",
+    "zh": "三样东西，第三样最常被忘：你不得不整张买的板（按整张算，不是按用掉的面积）、切割路径长度（周长，按米计价）、以及卖不掉的边角料。切割按周长算，因为激光实际走的就是这一圈——600×400 的件是 2 米刀路，跟 0.24 平米没关系。"
+  },
+  "faq": [
+    { "q": { "en": "Why does adding 10 pieces sometimes need a whole extra sheet?", "zh": "为什么加 10 个件就得多买一整张板？" },
+      "a": { "en": "Because yield per sheet is a step function. If 6 fit on a sheet, piece 7 costs you a full board no matter how small the piece is. That is exactly why the last few units of an order are the expensive ones — quote them accordingly.", "zh": "因为每张出数是阶梯的。一张能出 6 个，第 7 个就得再买一整张，不管它多小。订单最后几个永远最贵，报价要按这个来。" } },
+    { "q": { "en": "Should kerf be included for laser or only for saw?", "zh": "激光也要留刀缝吗？" },
+      "a": { "en": "Both, for different reasons. A saw removes 3–5 mm of material; a laser removes almost nothing but needs spacing so parts do not merge and edges do not scorch. 4–6 mm covers both, and it also gives you handling room.", "zh": "都要，但原因不同。锯片本身吃掉 3–5mm；激光几乎不损耗材料，但件与件要留距离，否则切缝连在一起、边缘还会烤黄。4–6mm 两种都够，也留出了拿件的手位。" } },
+    { "q": { "en": "Is 8% loss realistic for acrylic?", "zh": "亚克力 8% 损耗合理吗？" },
+      "a": { "en": "For simple rectangles from a full sheet, 5–10% is normal and most of it is the unusable rim plus the offcut you will never match to another job. For odd shapes nested around each other it can drop under 5%; for small quantities it can hit 20%.", "zh": "整板切简单矩形，5–10% 是常态，主要是边条和永远配不上别的活的碎料。异形互相套料能降到 5% 以下；量小的时候能到 20%。" } }
+  ],
+  "pro": { "note": { "en": "Planned for Pro: multi-size nesting, saved material prices and PDF quotes.", "zh": "Pro 版计划加入：多尺寸套料、材料价保存和 PDF 报价单。" } },
+  "listing": {
+    "long": "Quote acrylic jobs in under a minute. Type the finished size and quantity, and see how many come off a 1220×2440 sheet, how many boards to buy, the material and cutting cost per piece, and a sell price at your margin.",
+    "bullets": [
+      "Pieces per sheet with kerf and rotation handled",
+      "Whole sheets to buy — not a misleading area figure",
+      "Material + perimeter cutting + loss, then margin",
+      "Works offline"
+    ],
+    "perms": "None. Runs offline."
+  },
+  "related": ["glass-sheet-yield", "carton-blank-yield", "pallet-carton-fit"]
+}
