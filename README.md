@@ -1,5 +1,7 @@
 # calc-tools-mcp
 
+[![Calc Tools MCP server](https://mcprush.com/badge/calc-tools-mcp/card.svg)](https://mcprush.com/to/calc-tools-mcp?ref=badge)
+
 **12 industry calculators as local, deterministic MCP tools.**
 
 Companion MCP server to [calc.getoolkit.com](https://calc.getoolkit.com). It exposes the exact same calculators the website runs — same `verticals/*.json` definitions, same pure-JS formula and nesting engine — so an AI agent can call them directly instead of scraping a web page. Zero network calls at runtime, no API keys, fully reproducible.
